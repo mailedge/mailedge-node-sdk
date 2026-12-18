@@ -95,7 +95,8 @@ jobs:
             echo "::error::npm ${v} can't use trusted publishing; it needs 11.5.1 or later."
             exit 1
           fi
-          npm publish pack/*.tgz --access public
+          # ./ makes it a local file: npm reads "pack/x.tgz" as the GitHub repository pack/x.
+          npm publish ./pack/*.tgz --access public
 
   release:
     name: GitHub Release
