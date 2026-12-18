@@ -1,0 +1,11 @@
+# pnpm settings (no workspace packages: this repository is one package).
+
+# Supply-chain gates: a release must be a day old before it installs, and a release
+# that lost the provenance its predecessor had is refused.
+minimumReleaseAge: 1440
+trustPolicy: no-downgrade
+
+# Install scripts run only when reviewed and listed here (pnpm 12 fails otherwise).
+allowBuilds:
+  # Only re-checks the native binary that its platform package already provides.
+  esbuild: false

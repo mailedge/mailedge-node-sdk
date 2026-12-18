@@ -1,0 +1,62 @@
+{
+  "name": "@mailedge/node",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the MailEdge email API",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./webhook": {
+      "types": "./dist/webhook.d.ts",
+      "import": "./dist/webhook.js",
+      "require": "./dist/webhook.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "email",
+    "transactional",
+    "mailedge",
+    "sdk",
+    "webmail"
+  ],
+  "license": "MIT",
+  "homepage": "https://docs.mailedge.app/docs/sdk-node",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mailedge/mailedge-node-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mailedge/mailedge-node-sdk/issues"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.29.0",
+  "dependencies": {
+    "fast-http-client": "0.2.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.10",
+    "@types/node": "26.6.11",
+    "tsup": "9.0.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  }
+}
